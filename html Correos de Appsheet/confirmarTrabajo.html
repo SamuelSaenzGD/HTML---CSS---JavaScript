@@ -1,0 +1,59 @@
+<html lang="es">
+      <body style="margin:0; padding:0; background-color:#f4f6f8; font-family:Arial, sans-serif;">
+        <table width="100%" bgcolor="#f4f6f8" cellpadding="0" cellspacing="0" border="0" style="padding: 20px 0;">
+          <tr>
+            <td align="center">
+              <table width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <tr>
+                  <td bgcolor="#16335B" style="padding: 20px; color: #ffffff;">
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td width="${sizeLogo}" valign="middle">
+                          <img src="cid:logo" alt="Logo" style="max-width: 100%; height: auto; display: block;" />
+                        </td>
+                        <td valign="middle" style="padding-left: 20px;">
+                          <h1 style="margin: 0; font-size: 20px; font-weight: bold; color: #ffffff;">Preparación de Puesto de Trabajo</h1>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding: 20px; color: #333333; text-align: justify;">
+                    <p style="margin-top: 0; font-weight: bold;">Estimado(a) ${nombreSolicitante || ""},</p>
+                    <p style="margin: 0 0 10px;">Le informamos que el <strong style="color: #16335B;">Departamento de ${departamento}</strong> ha confirmado la finalización de las gestiones asignadas para la preparación de puesto de trabajo.</p>
+
+                    <p><strong>Detalles de la solicitud:</strong></p>
+                    <ul style="margin-top: 0; padding-left: 20px;">
+                      <li><strong>Colaborador:</strong> ${nombreColaborador || "No especificado"}</li>
+                      <li><strong>Departamento de ingreso:</strong> ${departamentoIngreso || "No especificado"}</li>
+                      <li><strong>Cargo:</strong> ${cargo || "No especificado"}</li>
+                      <li><strong>Fecha de ingreso:</strong> ${fechaIngreso || "No especificado"}</li>
+                      <li><strong>Ubicación:</strong> ${ubicacion || "No especificado"}</li>
+                    </ul>
+
+                    <p><strong>Detalles de la confirmación:</strong></p>
+                    <ul style="margin-top: 0; padding-left: 20px;">
+                      <li><strong>Departamento que confirma:</strong> ${departamento}</li>
+                      <li><strong>Confirmado por:</strong> ${encargadoEmail}</li>
+                      <li><strong>Estado:</strong> <span style="color: #4CAF50; font-weight: bold;">Completado</span></li>
+                    </ul>
+
+                    ${comentario ? `<p style="margin-top: 20px;"><strong>Comentarios del departamento:</strong><br>${comentario}</p>` : ''}
+                    
+                    <p style="margin: 0;">Saludos cordiales,<br><strong>Sistema de Gestión de Preparación de Puestos</strong></p>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td bgcolor="#f0f0f0" style="padding: 10px 20px; font-size: 12px; color: #777777; text-align: center;">
+                    Este correo es automático. Si necesitas asistencia, contacta con el área correspondiente.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </body>
+    </html>`

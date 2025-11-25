@@ -1,0 +1,106 @@
+<html lang="es">
+  <body
+    style="margin:0; padding:0; background-color:#f4f6f8; font-family:Arial, sans-serif;">
+    <table width="100%" bgcolor="#f4f6f8" cellpadding="0" cellspacing="0"
+      border="0" style="padding: 20px 0;">
+      <tr>
+        <td align="center">
+          <table width="600" cellpadding="0" cellspacing="0" border="0"
+            bgcolor="#ffffff"
+            style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            <tr>
+              <td bgcolor="#16335B" style="padding: 20px; color: #ffffff;">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td width="200" valign="middle">
+                      <img src="Logo_GD_PNG.png" alt="Logo"
+                        style="max-width: 100%; height: auto; display: block;" />
+                    </td>
+                    <td valign="middle" style="padding-left: 20px;">
+                      <h1
+                        style="margin: 0; font-size: 20px; font-weight: bold; color: #ffffff;">GD-TH-F-002/Ver.0
+                        <br>Solicitud de Requisición de Personal</h1>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding: 20px; color: #333333;">
+                <p style="margin-top: 20px;"><strong>Se ha recibido una nueva
+                    solicitud con los siguientes datos:</strong></p>
+
+                <table style="border-collapse: collapse; width: 100%;">
+                  <tr>
+                    <th
+                      style="background-color: #16335B; color: white; font-weight: bold; text-align: left; padding: 12px 15px; text-transform: uppercase;">Campo</th>
+                    <th
+                      style="background-color: #16335B; color: white; font-weight: bold; text-align: left; padding: 12px 15px; text-transform: uppercase;">Datos</th>
+                  </tr>
+                  <tr style="border-bottom: 1px solid #ddd;">
+                    <td
+                      style="padding: 8px 15px; word-wrap: break-word;">CORREO</td>
+                    <td
+                      style="padding: 8px 15px; word-wrap: break-word;">${correoSolicitante}</td>
+                  </tr>`;
+
+                  <tr style="border-bottom: 1px solid #ddd;"><td
+                      style="padding: 8px 15px; word-wrap: break-word;">${pregunta}</td><td
+                      style="padding: 8px 15px; word-wrap: break-word;"><a
+                        href="${fileUrl}"
+                        style="color: #2196F3; text-decoration: none;">Ver
+                        archivo</a></td></tr>
+
+                  <tr style="border-bottom: 1px solid #ddd;"><td
+                      style="padding: 8px 15px; word-wrap: break-word;">${pregunta}</td><td
+                      style="padding: 8px 15px; word-wrap: break-word;">${valor}
+                      (error al obtener)</td></tr>
+                  <tr style="border-bottom: 1px solid #ddd;"><td
+                      style="padding: 8px 15px; word-wrap: break-word;">${pregunta}</td><td
+                      style="padding: 8px 15px; word-wrap: break-word;">${valor}</td></tr>`;
+
+                </table>
+
+                <table border="0" cellspacing="0" cellpadding="0"
+                  style="margin-top: 20px;">
+                  <tr>
+                    <td style="padding-right: 10px;">
+                      <a href="${urlAceptar}"
+                        style="padding: 10px 20px; font-size: 14px; color: white !important; text-decoration: none; border-radius: 5px; background-color: #4CAF50; display: block;">Aceptar</a>
+                    </td>
+                    <td style="padding-right: 10px;">
+                      <a href="${urlRechazar}"
+                        style="padding: 10px 20px; font-size: 14px; color: white !important; text-decoration: none; border-radius: 5px; background-color: #f44336; display: block;">Rechazar</a>
+                    </td>
+                    <td width="60" style="min-width: 60px;">&nbsp;</td>
+                    <td style="padding-right: 10px;">
+                      <a href="${urlConsultarGerencia}"
+                        style="padding: 10px 20px; font-size: 14px; color: white !important; text-align: center; text-decoration: none; border-radius: 5px; background-color: #16335B; display: block;">Aprobar
+                        por Vicepresidencia</a>
+                    </td>
+                    <td>
+                      <a href="${urlControlVacantes}"
+                        style="padding: 10px 20px; font-size: 14px; color: white !important; text-align: center; text-decoration: none; border-radius: 5px; background-color: #777777; display: block;">Control
+                        de Vacantes</a>
+                    </td>
+
+                  </tr>
+
+                </table>
+
+              </td>
+
+              <tr>
+                <td bgcolor="#f0f0f0"
+                  style="padding: 10px 20px; font-size: 12px; color: #777777; text-align: center;">
+                  Este correo contiene información de una nueva solicitud de
+                  requisición de personal.
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </body>
+  </html>

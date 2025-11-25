@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div style="font-family: Arial, sans-serif; padding: 20px; background-color: #f4f6f8; min-height: 100vh;">
+      <div style="text-align: center; padding: 20px; background-color: #16335B; color: white; border-radius: 8px 8px 0 0; margin-bottom: 20px;">
+        <img src="Logo_GD_PNG.png" alt="Logo" style="max-width: 300px; height: auto; margin-bottom: 10px;"/>
+        <h2 style="margin: 0;">Control de Requisición de Personal</h2>
+        <h2 style="margin: 0;">Dashboard de Gerente TH</h2>
+        <p>Bienvenido(a), <strong>Samuel</strong></p>
+      </div>
+
+      <div style="background-color: white; padding: 20px; border-radius: 0 0 8px 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+        <p>Total de solicitudes Aceptadas: <strong>10</strong></p>
+        <hr style="border-top: 1px solid #ddd;">
+        
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <thead style="background-color: #16335B; color: white;">
+            <tr>
+              <th style="padding: 12px 15px; text-align: left;">#</th>
+              <th style="padding: 12px 15px; text-align: left;">Fecha</th>
+              <th style="padding: 12px 15px; text-align: left;">Solicitante</th>
+              <th style="padding: 12px 15px; text-align: left;">Cargo</th>
+              <th style="padding: 12px 15px; text-align: left;">Marca</th>
+              <th style="padding: 12px 15px; text-align: left;">Sucursal</th>
+              <th style="padding: 12px 15px; text-align: left;">Fase</th>
+              <th style="padding: 12px 15px; text-align: left;">Encargado</th>
+            </tr>
+          </thead>
+          <tbody>
+
+      <tr style="border-bottom: 1px solid #ddd; background-color: #f9f9f9;">
+        <td style="padding: 8px 15px;"> 1</td>
+        <td style="padding: 8px 15px;">${formatearFecha(s["Marca temporal"] || "-")}</td>
+        <td style="padding: 8px 15px;">${s["NOMBRE DEL SOLICITANTE"] || "-"}</td>
+        <td style="padding: 8px 15px;">${s["CARGO DE LA POSICIÓN"] || "-"}</td>
+        <td style="padding: 8px 15px;">${s["MARCA"] || "-"}</td>
+        <td style="padding: 8px 15px;">${s["SUCURSAL"] || "-"}</td>
+        <td style="padding: 8px 15px;">${s["FASE DE RECLUTAMIENTO"] || "-"}</td>
+        <td style="padding: 8px 15px;">
+          <select onchange="reclutador" style="padding: 5px; border-radius: 4px; border: 1px solid #ccc;">
+            <option value="">-- Seleccionar --</option>`;
+
+          </select>
+        </td>
+      </tr>
+
+
+          </tbody>
+        </table>
+      </div>
+
+      <div id="toast" style="display:none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+        background-color: #16335B; color: white; padding: 12px 24px; border-radius: 8px; z-index: 9999; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+        Mensaje
+      </div>
+
+      <script>
+        function asignarEncargado(selectEl, fila) {
+          const correo = selectEl.value;
+          selectEl.disabled = true;
+
+          google.script.run
+            .withSuccessHandler(() => {
+              mostrarToast("Encargado actualizado correctamente.", "${COLOR_EXITO}");
+              selectEl.disabled = false;
+            })
+            .withFailureHandler(() => {
+              mostrarToast("Error al actualizar. Intenta de nuevo.", "${COLOR_ERROR}");
+              selectEl.disabled = false;
+            })
+            .actualizarEncargado(fila, correo);
+        }
+
+        function mostrarToast(mensaje, bgColor) {
+          const toast = document.getElementById("toast");
+          toast.textContent = mensaje;
+          toast.style.backgroundColor = bgColor;
+          toast.style.display = "block";
+          setTimeout(() => {
+            toast.style.display = "none";
+          }, 2500);
+        }
+      </script>
+    </div>
+</body>
+</html>
